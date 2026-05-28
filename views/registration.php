@@ -1,5 +1,7 @@
 <?php
 
+require_once __DIR__ . '/../config/database.php';
+
 $errors = [];
 
 $login = '';
@@ -71,9 +73,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (empty($errors)) {
 
-        header('Location: index.php?action=registration_success');
-        exit;
-    }
+    $hashedPassword = password_hash(
+        $password,
+        PASSWORD_BCRYPT
+    );
+
+    $stmt = mysqli_prepare(
+        $conn,
+        "INSERT INTO users (login, password, email, website)
+         VALUES (?, ?, ?, ?)"
+    );
+
+    mysqli_stmt_bind_param(
+        $stmt,
+        "ssss",
+        $login,
+        $hashedPassword,
+        $email,
+        $website
+    );
+
+    mysqli_stmt_execute($stmt);
+
+    mysqli_stmt_close($stmt);
+
+    header('Location: index.php?action=registration_success');
+    exit;
+}
 }
 
 ?>
