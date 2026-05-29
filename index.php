@@ -9,7 +9,13 @@ $allowedPages = [
     'registration',
     'registration_success',
     'login',
-    'logout'
+    'logout',
+
+    'automobiles',
+    'create_automobile',
+    'view_automobile',
+    'update_automobile',
+    'delete_automobile'
 ];
 
 if (

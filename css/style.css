@@ -132,3 +132,18 @@ button:hover {
     margin: 0;
     padding-left: 20px;
 }
+.car-card {
+background-color: #1b1b1b;
+padding: 20px;
+margin-bottom: 20px;
+border-radius: 10px;
+}
+
+.car-card a {
+color: red;
+text-decoration: none;
+}
+
+.car-card a:hover {
+text-decoration: underline;
+}
