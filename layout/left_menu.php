@@ -20,6 +20,24 @@
             </a>
         </li>
 
+        <?php if (!isset($_SESSION['user_id'])): ?>
+
+            <li>
+                <a href="index.php?action=login">
+                    Увійти
+                </a>
+            </li>
+
+        <?php else: ?>
+
+            <li>
+                <a href="index.php?action=logout">
+                    Вийти
+                </a>
+            </li>
+
+        <?php endif; ?>
+
     </ul>
 
 </div>

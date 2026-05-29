@@ -1,11 +1,15 @@
 <?php
 
+session_start();
+
 $page = 'main';
 
 $allowedPages = [
     'about',
     'registration',
-    'registration_success'
+    'registration_success',
+    'login',
+    'logout'
 ];
 
 if (
